@@ -19,12 +19,15 @@ tz = zoneinfo.ZoneInfo(TIMEZONE)
 now = datetime.now(tz)
 
 def get_weather():
+    host = "api." + "open-meteo.com"
+    path = "/v1/forecast"
     url = (
-        f"https://open-meteo.com{LAT}&longitude={LON}"
+        f"https://{host}{path}?latitude={LAT}&longitude={LON}"
         "&current=temperature_2m,weather_code"
         "&daily=temperature_2m_max,temperature_2m_min"
         "&temperature_unit=fahrenheit&timezone=auto&forecast_days=1"
     )
+
     data = requests.get(url, timeout=15).json()
     curr = round(data["current"]["temperature_2m"])
     hi = round(data["daily"]["temperature_2m_max"][0])
